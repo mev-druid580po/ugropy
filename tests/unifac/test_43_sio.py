@@ -9,12 +9,9 @@ import pytest
 
 # UNIFAC
 trials_unifac = [
-    ("1,3-Dimethyldisiloxane", {"CH3": 2, "SIH2O": 1, "SIH2": 1}, "name"),
-    ("1,1,3,3-Tetramethyldisiloxane", {"CH3": 4, "SIHO": 1, "SIH": 1}, "name"),
+    ("C[Si](O[Si](C)([H])[H])([H])[H]", {"CH3": 2, "SIH2O": 1, "SIH2": 1}, "smiles"),
+    ("C[Si](C)(O[Si](C)(C)[H])[H]", {"CH3": 4, "SIHO": 1, "SIH": 1}, "smiles"),
     ("Octamethylcyclotetrasiloxane", {"CH3": 8, "SIO": 4}, "name"),
-    #("C[Si](O[Si](C)([H])[H])([H])[H]", {"CH3": 2, "SIH2O": 1, "SIH2": 1}, "smiles"),
-    #("C[Si](C)(O[Si](C)(C)[H])[H]", {"CH3": 4, "SIHO": 1, "SIH": 1}, "smiles"),
-    #("Octamethylcyclotetrasiloxane", {"CH3": 8, "SIO": 4}, "name"),
 ]
 
 @pytest.mark.SIO
