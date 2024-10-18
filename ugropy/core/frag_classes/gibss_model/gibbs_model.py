@@ -1,11 +1,18 @@
 """GibbsModel fragmentation module."""
 
-from typing import Union
+from collections import defaultdict
+
+from rdkit import Chem
+
+from typing import Union, List
 
 import pandas as pd
 
 from ugropy.core.frag_classes.base.fragmentation_model import (
     FragmentationModel,
+)
+from ugropy.core.frag_classes.gibss_model.gibbs_result import (
+    GibbsFragmentationResult,
 )
 
 
@@ -56,15 +63,33 @@ class GibbsModel(FragmentationModel):
         else:
             self.subgroups_info = subgroups_info
 
-    # def set_fragmentation_result(
-    #     self,
-    #     molecule: Chem.rdchem.Mol,
-    #     subgroups: dict,
-    #     subgroups_atoms_indexes: dict,
-    # ) -> "GibbsFragmentationResult":
+    def set_fragmentation_result(
+        self,
+        molecule: Chem.rdchem.Mol,
+        solutions_fragments: List[dict],
+    ) -> List[GibbsFragmentationResult]:
 
-    #     result = GibbsFragmentationResult(
-    #         self, molecule, subgroups, subgroups_atoms_indexes
-    #     )
+        sols = []
+        occurs = []
 
-    #     return result
+        for solution in solutions_fragments:
+            occurrences = defaultdict(int)
+            groups_atoms = defaultdict(list)
+
+            for frag, atoms in solution.items():
+                name = frag.split("_")[0]
+                occurrences[name] += 1
+                groups_atoms[name].append(atoms)
+
+            if occurrences not in occurs:
+                sols.append(
+                    GibbsFragmentationResult(
+                        molecule,
+                        dict(occurrences),
+                        dict(groups_atoms),
+                        self.subgroups_info,
+                    )
+                )
+                occurs.append(occurrences)
+
+        return sols
