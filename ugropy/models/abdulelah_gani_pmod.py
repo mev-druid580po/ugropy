@@ -23,8 +23,8 @@ abdulelah_gani_p: AbdulelahGaniPrimaryModel
 """
 
 from ugropy.constants import _csvs
-from ugropy.core.frag_classes.abdulelah_gani.abdulelah_gani_p import (
-    AbdulelahGaniPrimaryModel,
+from ugropy.core.frag_classes.abdulelah_gani.abdulelah_gani_pst import (
+    AbdulelahGaniPSTModel,
 )
 from ugropy.models.read_csv import _rd
 
@@ -37,4 +37,4 @@ _ag = _csvs / "abdulelah_gani" / "primary"
 _ag_sg = _rd(_ag / "primary.csv", "group")
 _ag_info = _rd(_ag / "info.csv", "group")
 
-abdulelah_gani_p = AbdulelahGaniPrimaryModel(_ag_sg, _ag_info)
+abdulelah_gani_p = AbdulelahGaniPSTModel(_ag_sg, _ag_info, False, False)
